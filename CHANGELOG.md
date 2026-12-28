@@ -2,6 +2,12 @@
 
 All notable changes to `obelaw/twist` will be documented in this file.
 
+## v1.3.0 - 2026-12-28
+
+### Added
+- Added `Obelaw\Twist\Support\Wording`: a package can put lines of a module's screens in the words of an industry, for the workspaces of that industry only.
+- Added the `twist.verticals` config, where a product for one industry declares the shared modules it requires and the ones it adapts when they are on.
+
 ## v1.2.0 - 2026-11-26
 
 ### Added
