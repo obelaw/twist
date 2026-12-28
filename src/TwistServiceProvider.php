@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Obelaw\Twist;
 
 use Illuminate\Foundation\Console\AboutCommand;
+use Illuminate\Contracts\Translation\Translator as TranslatorContract;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Translation\Translator;
 use Obelaw\Twist\Addons\AddonsPool;
 use Obelaw\Twist\Classes\TwistManager;
 use Obelaw\Twist\Console\ActionStateCommand;
@@ -16,6 +18,8 @@ use Obelaw\Twist\Console\SetupClearCommand;
 use Obelaw\Twist\Console\SetupCommand;
 use Obelaw\Twist\Console\SetupDisableCommand;
 use Obelaw\Twist\Console\SetupEnableCommand;
+use Obelaw\Twist\Layers\LayerRegistry;
+use Obelaw\Twist\Layers\LayerTranslator;
 
 final class TwistServiceProvider extends ServiceProvider
 {
@@ -25,6 +29,12 @@ final class TwistServiceProvider extends ServiceProvider
 
         $this->app->singleton(TwistManager::class);
         $this->app->alias(TwistManager::class, 'obelaw.twist.twist-class');
+
+        $this->app->singleton(LayerRegistry::class);
+        // One that another package put in place is left alone; Wording::get() still works with it
+        $this->app->extend('translator', static fn (TranslatorContract $translator): TranslatorContract => $translator::class === Translator::class
+            ? LayerTranslator::from($translator)
+            : $translator);
     }
 
     public function boot(): void

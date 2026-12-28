@@ -10,8 +10,9 @@ use Illuminate\Support\Facades\Lang;
 /**
  * Screen text that another package may put in the words of an industry.
  *
- * A module reads its text with get(). A package replaces some lines of one of its translation groups
- * with replace(); lines it does not have, or not in the current language, stay as the module wrote them.
+ * A package replaces some lines of a module's translation group with replace(), usually through its layer
+ * (see LayerRegistry); lines it does not have, or not in the current language, stay as the module wrote them.
+ * The application's translator applies this to every module, so new code can simply use __().
  */
 final class Wording
 {
@@ -33,15 +34,23 @@ final class Wording
      */
     public static function get(string $key, array $replace = []): string
     {
+        return (string) __(self::replacementFor($key) ?? $key, $replace);
+    }
+
+    /**
+     * The key that words this line for the current workspace, when there is one.
+     */
+    public static function replacementFor(string $key, ?string $locale = null): ?string
+    {
         [$group, $line] = explode('.', $key, 2) + [1 => ''];
 
         foreach (self::$replacements[$group] ?? [] as $with => $when) {
-            if ($line !== '' && Lang::has("{$with}.{$line}", null, false) && $when()) {
-                return (string) __("{$with}.{$line}", $replace);
+            if ($line !== '' && Lang::has("{$with}.{$line}", $locale, false) && $when()) {
+                return "{$with}.{$line}";
             }
         }
 
-        return (string) __($key, $replace);
+        return null;
     }
 
     public static function reset(): void

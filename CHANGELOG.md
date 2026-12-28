@@ -2,6 +2,12 @@
 
 All notable changes to `obelaw/twist` will be documented in this file.
 
+## v1.4.0 - 2026-12-29
+
+### Added
+- Added `Obelaw\Twist\Layers`: a product for one industry describes itself in one class (`Contracts\Layer`) and registers it in `LayerRegistry`. A layer that implements `Contracts\RewordsModules` also words the screens of the modules.
+- The application's translator now asks the workspace's layer first, so a module that keeps its text in language files can be reworded without any change. `Wording::get()` keeps working.
+
 ## v1.3.0 - 2026-12-28
 
 ### Added
