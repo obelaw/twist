@@ -22,21 +22,4 @@ return [
     'tenancy' => [
         'middleware' => \Obelaw\Ium\Tenancy\Http\Middleware\InitializeTenancy::class,
     ],
-
-    /*
-    |--------------------------------------------------------------------------
-    | Verticals
-    |--------------------------------------------------------------------------
-    |
-    | A product for one industry, built over the shared modules. Its package
-    | adds itself here from its service provider, by the module that marks a
-    | workspace as that industry's:
-    |
-    |   'verticals.blend' => [
-    |       'requires' => ['accounting', 'sales'],  // it does not work without them
-    |       'optional' => ['shipping'],             // it also adapts these when they are on
-    |   ]
-    |
-    */
-    'verticals' => [],
 ];

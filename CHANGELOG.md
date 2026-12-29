@@ -2,6 +2,15 @@
 
 All notable changes to `obelaw/twist` will be documented in this file.
 
+## v1.5.0 - 2026-12-30
+
+### Added
+- Added `Obelaw\Twist\Layers\Contracts\SetsUpWorkspace`: a layer prepares a new workspace for its industry in named steps, which the host app runs without knowing the industry.
+- Layers can be registered from a provider's `register()`, so they are complete before anything reads them.
+
+### Removed
+- Removed the `twist.verticals` config. A layer's `requires()` and `optional()`, read from `LayerRegistry`, take its place.
+
 ## v1.4.0 - 2026-12-29
 
 ### Added

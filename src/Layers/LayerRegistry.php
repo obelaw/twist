@@ -9,7 +9,9 @@ use Obelaw\Twist\Layers\Contracts\RewordsModules;
 use Obelaw\Twist\Support\Wording;
 
 /**
- * The layers installed on this server. A layer's package registers it when it boots.
+ * The layers installed on this server. A layer's package registers it from its provider's register():
+ *
+ *     $this->callAfterResolving(LayerRegistry::class, fn (LayerRegistry $layers) => $layers->register(new MyLayer));
  */
 final class LayerRegistry
 {

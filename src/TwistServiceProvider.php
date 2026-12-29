@@ -39,6 +39,9 @@ final class TwistServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Every provider has registered by now, so this brings in all the layers
+        $this->app->make(LayerRegistry::class);
+
         AddonsPool::setPoolPath(__DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'addons', AddonsPool::LEVELONE);
 
         $this->loadViewsFrom(__DIR__ . '/../resources', 'obelaw-twist');
